@@ -1,0 +1,22 @@
+name: Build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: |
+          mkdir -p assets/bip6
+          python3 -c "import zlib,struct;n=124;r=b''.join(b'\0'+b''.join(bytes((255,215,0,255)) if (x-62)**2+(y-62)**2<3600 else bytes(4) for x in range(n)) for y in range(n));c=lambda t,d:struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d));open('assets/bip6/icon.png','wb').write(b'\x89PNG\r\n\x1a\n'+c(b'IHDR',struct.pack('>IIBBBBB',n,n,8,6,0,0,0))+c(b'IDAT',zlib.compress(r))+c(b'IEND',b''))"
+      - uses: nailujx86/zeppos-release-action@v1
+        with:
+          publish-pages: true
+          publish-release: true
