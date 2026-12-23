@@ -1,0 +1,6 @@
+{
+  "name": "coin-quest",
+  "version": "1.0.0",
+  "scripts": { "build": "zeus build" },
+  "devDependencies": { "@zeppos/zeus-cli": "1.10.3" }
+}
